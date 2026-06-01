@@ -1,0 +1,62 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/SG311288/SG311288.git
+    targetRevision: main
+    path: nginx-demo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nginx-demo
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: whoami-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/SG311288/SG311288.git
+    targetRevision: main
+    path: whoami-demo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: whoami-demo
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: echo-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/SG311288/SG311288.git
+    targetRevision: main
+    path: echo-demo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: echo-demo
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
